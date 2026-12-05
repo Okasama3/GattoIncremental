@@ -56,6 +56,6 @@ export function evaluateTransition(previous:GameState,next:GameState,event:'pet'
  return evaluate(next,evaluated.has(previous)?event==='pet'?petMetrics:event==='tick'?tickMetrics:upgradeMetrics:metrics);
 }
 export function prestigeProgress(game:GameState){return prestigeAchievementIds.filter(id=>game.achievementIds.includes(id)).length;}
-export function isSkinUnlocked(game:GameState,id:SkinId){return id==='original'||(id===prestigeSkin?prestigeProgress(game)===prestigeAchievementIds.length:achievements.some(a=>a.skin===id&&game.achievementIds.includes(a.id)));}
+export function isSkinUnlocked(game:GameState,id:SkinId){return id==='original'||(id===prestigeSkin?game.adminPrestige===true||prestigeProgress(game)===prestigeAchievementIds.length:achievements.some(a=>a.skin===id&&game.achievementIds.includes(a.id)));}
 export function equipSkin(game:GameState,id:SkinId):GameState{return skinIds.includes(id)&&isSkinUnlocked(game,id)&&game.skinId!==id?{...game,skinId:id}:game;}
 export function normalizeRewards(game:GameState):GameState{const ids=Array.isArray(game.achievementIds)?game.achievementIds:[];const clean=evaluateAchievements({...game,achievementIds:achievements.filter(a=>ids.includes(a.id)).map(a=>a.id),skinId:'original'});return skinIds.includes(game.skinId)&&isSkinUnlocked(clean,game.skinId)?{...clean,skinId:game.skinId}:clean;}

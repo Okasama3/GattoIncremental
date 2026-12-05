@@ -1,4 +1,4 @@
-export const skinIds=['original','biscuit','cheddar','marmalade','mochi','pumpkin','winston'] as const;
+export const skinIds=['original','biscuit','cheddar','marmalade','mochi','pumpkin','winston','prestige-maine-coon'] as const;
 export type SkinId=typeof skinIds[number];
 export type RewardSkin=Exclude<SkinId,'original'>;
 export const achievementCategories=[
@@ -398,4 +398,8 @@ export const achievements:readonly Achievement[]=[
   }
 ];
 export const bonusPerAchievement=0.005;
-export const skins=skinIds.map(id=>({id,name:id.charAt(0).toUpperCase()+id.slice(1),achievement:achievements.find(a=>a.skin===id)}));
+export const skins=skinIds.map(id=>({id,name:id==='prestige-maine-coon'?'Prestige Maine Coon':id.charAt(0).toUpperCase()+id.slice(1),achievement:achievements.find(a=>a.skin===id)}));
+
+// Frozen GI-013 completion contract. Future achievements do not revoke this reward.
+export const prestigeSkin='prestige-maine-coon' as const;
+export const prestigeAchievementIds=["first-contact","personal-assistant","certified-cat-person","professional-petter","carpal-paw-syndrome","chosen-human","pocket-purrs","purrfect-savings","purrgeoisie","financially-feline","millionaire-meow","purr-baron","great-gattsby","too-big-to-fur","self-petting","purrpetual-machine","industrial-meowvolution","purr-power-plant","feline-industrial-complex","purrpetual-motion","unlimited-purrs","tangled-beginning","feather-weather","questionable-substances","uncatchable-enemy","ball-tolls","fishy-business","spoiled-cat","cats-kingdom","getting-serious","favourite-toy","excessive-pampering","absolutely-necessary","no-toy-left-behind","ultimate-cat-parent","five-more-minutes","time-well-spent","live-here-now","one-day-one-cat","cat-owns-you"] as const;

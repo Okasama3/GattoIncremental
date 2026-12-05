@@ -1,5 +1,5 @@
 import type {GameState} from '../../types/game';
-import {achievements,bonusPerAchievement,skinIds,type Achievement,type SkinId,type Metric} from '../../config/achievements';
+import {achievements,bonusPerAchievement,skinIds,prestigeSkin,prestigeAchievementIds,type Achievement,type SkinId,type Metric} from '../../config/achievements';
 import {upgrades,toyIds} from '../../config/upgrades';
 import {Decimal} from '../economy/numbers';
 export function basePps(game:GameState){return upgrades.reduce((sum,u)=>sum.add(new Decimal(u.id==='petting'?game.pettingLevel:game.toyLevels[u.id]).mul(u.pps)),new Decimal(0));}
@@ -55,6 +55,7 @@ export function evaluateTransition(previous:GameState,next:GameState,event:'pet'
  // Unknown fixtures or imported state receive a complete evaluation.
  return evaluate(next,evaluated.has(previous)?event==='pet'?petMetrics:event==='tick'?tickMetrics:upgradeMetrics:metrics);
 }
-export function isSkinUnlocked(game:GameState,id:SkinId){return id==='original'||achievements.some(a=>a.skin===id&&game.achievementIds.includes(a.id));}
+export function prestigeProgress(game:GameState){return prestigeAchievementIds.filter(id=>game.achievementIds.includes(id)).length;}
+export function isSkinUnlocked(game:GameState,id:SkinId){return id==='original'||(id===prestigeSkin?prestigeProgress(game)===prestigeAchievementIds.length:achievements.some(a=>a.skin===id&&game.achievementIds.includes(a.id)));}
 export function equipSkin(game:GameState,id:SkinId):GameState{return skinIds.includes(id)&&isSkinUnlocked(game,id)&&game.skinId!==id?{...game,skinId:id}:game;}
 export function normalizeRewards(game:GameState):GameState{const ids=Array.isArray(game.achievementIds)?game.achievementIds:[];const clean=evaluateAchievements({...game,achievementIds:achievements.filter(a=>ids.includes(a.id)).map(a=>a.id),skinId:'original'});return skinIds.includes(game.skinId)&&isSkinUnlocked(clean,game.skinId)?{...clean,skinId:game.skinId}:clean;}

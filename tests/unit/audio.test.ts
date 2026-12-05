@@ -1,0 +1,12 @@
+import {it,expect,vi} from 'vitest';
+import {synthesizePurr} from '../../src/core/audio/purr';
+import {purrEnd,purrRate} from '../../src/core/audio/envelope';
+import {AudioManager} from '../../src/core/audio/AudioManager';
+import {readMuted,writeMuted} from '../../src/state/preferences';
+it('original audio buffer is bounded and deterministic',()=>{const a=synthesizePurr(22050,2);expect(a.length).toBe(44100);expect(a).toEqual(synthesizePurr(22050,2));expect(a.every(n=>Number.isFinite(n)&&Math.abs(n)<=1)).toBe(true);expect(Math.abs(a[0])).toBe(0);expect(Math.abs(a[a.length-1])).toBe(0);});
+it('extends envelope on repeated pets',()=>{expect(purrEnd(0)).toBeCloseTo(.7);expect(purrEnd(.15)).toBeCloseTo(.85);});
+it('limits pitch variation',()=>{expect(purrRate(0)).toBe(.95);expect(purrRate(1)).toBe(1.05);});
+it('persists mute preference',()=>{const data=new Map<string,string>();const storage={getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>{data.set(k,v);}};expect(readMuted(storage)).toBe(false);writeMuted(storage,true);expect(readMuted(storage)).toBe(true);});
+it('does not throw when audio unavailable',()=>{const audio=new AudioManager();expect(()=>audio.pet()).not.toThrow();audio.dispose();});
+it('mute prevents audio initialization',()=>{const factory=vi.fn();vi.stubGlobal('AudioContext',factory);try{const audio=new AudioManager();audio.setMuted(true);audio.pet();expect(factory).not.toHaveBeenCalled();}finally{vi.unstubAllGlobals();}});
+it('rapid petting maintains one source and mute stops it',()=>{vi.useFakeTimers();const start=vi.fn(),stop=vi.fn(),create=vi.fn(()=>({buffer:null,loop:false,playbackRate:{value:1},connect:vi.fn(),disconnect:vi.fn(),start,stop}));const gain={value:0,cancelAndHoldAtTime:vi.fn(),linearRampToValueAtTime:vi.fn(),setValueAtTime:vi.fn()};class FakeContext{state='running';currentTime=0;destination={};createBuffer(){return {getChannelData:()=>new Float32Array(44100)};}createBufferSource=create;createGain(){return {gain,connect:vi.fn(),disconnect:vi.fn()};}close(){return Promise.resolve();}}vi.stubGlobal('AudioContext',FakeContext);try{const audio=new AudioManager();for(let i=0;i<1000;i++)audio.pet();expect(create).toHaveBeenCalledTimes(1);expect(start).toHaveBeenCalledTimes(1);audio.setMuted(true);expect(stop).toHaveBeenCalledTimes(1);audio.dispose();}finally{vi.unstubAllGlobals();vi.useRealTimers();}});

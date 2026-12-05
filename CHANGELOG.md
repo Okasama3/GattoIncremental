@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.4
+- GI-004: subtle purring audio, non-overlapping playback and persistent mute toggle.
+
 ## 0.0.3
 - GI-003: Purrs, manual and passive Petting, 150ms cooldown, save migration and approved GI-UX-001 layout.
 

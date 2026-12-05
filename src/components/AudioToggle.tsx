@@ -1,0 +1,4 @@
+import {usePreferences} from '../state/preferences';
+import {purrAudio} from '../core/audio/AudioManager';
+import styles from '../styles/App.module.css';
+export function AudioToggle(){const muted=usePreferences(s=>s.muted);function toggle(){usePreferences.getState().toggle();purrAudio.setMuted(usePreferences.getState().muted);}return <button type="button" className={styles.audioToggle} onClick={toggle} aria-label={muted?'Unmute purring':'Mute purring'} aria-pressed={muted} title={muted?'Unmute purring':'Mute purring'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>{muted?<path d="m16 9 6 6m0-6-6 6"/>:<><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></>}</svg></button>;}

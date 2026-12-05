@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.10
+- GI-010-B/C: account login, CAPTCHA, cloud session menu and autosave integration.
+
 ## 0.0.9
 - GI-009: manual portable save/load, fresh sessions on refresh, in-game confirmation dialogs and legacy export.
 

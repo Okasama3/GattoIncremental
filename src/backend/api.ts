@@ -1,0 +1,16 @@
+const base='https://xnaltxfwvdworuimolii.supabase.co';
+const key='sb_publishable_fUNsakveHKyPg6YrxoBD7g_Ug8Lkd1H';
+export const turnstileKey='0x4AAAAAAGhRAsnQ7wilx8pd';
+export function identity(username:string){const name=username.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(name))throw new Error('Use 3–24 letters, numbers or underscores.');return name+'@players.gatto.invalid';}
+export interface AuthSession {access_token:string;refresh_token:string;expires_at?:number;expires_in?:number;user:{id:string;email:string}}
+let session:AuthSession|null=null;let refreshing:Promise<AuthSession>|null=null;
+const storageKey='gatto.auth.v1';
+export function storeSession(s:AuthSession|null){session=s;try{if(s)sessionStorage.setItem(storageKey,JSON.stringify(s));else sessionStorage.removeItem(storageKey);}catch{/* storage unavailable */}}
+async function request<T>(path:string,method='GET',body?:unknown,token?:string):Promise<T>{const response=await fetch(base+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});const raw=await response.text();let data:unknown=null;try{data=raw?JSON.parse(raw):null;}catch{/* non-JSON response */}if(!response.ok){const e=data as {msg?:string;message?:string;error_description?:string}|null;throw new Error(e?.msg??e?.message??e?.error_description??'Request failed ('+response.status+')');}return data as T;}
+function normalize(s:AuthSession){if(!s?.access_token||!s.refresh_token||!s.user?.id)throw new Error('Authentication did not return a session. Check email confirmation settings.');return {...s,expires_at:s.expires_at??Math.floor(Date.now()/1000)+(s.expires_in??3600)};}
+export async function authenticate(username:string,password:string,captcha:string,register:boolean){const email=identity(username);if(register&&(password.length<12||password.length>128))throw new Error('Password must contain 12–128 characters.');if(!captcha)throw new Error('Complete the CAPTCHA.');const s=normalize(await request<AuthSession>(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email,password,gotrue_meta_security:{captcha_token:captcha}}));storeSession(s);return s;}
+async function current(){if(!session)throw new Error('Please log in.');if((session.expires_at??0)>Date.now()/1000+60)return session;if(!refreshing){const old=session;refreshing=request<AuthSession>('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:old.refresh_token}).then(v=>{const s=normalize(v);if(session===old)storeSession(s);return s;}).finally(()=>{refreshing=null;});}return refreshing;}
+export async function restoreAuth(){try{const raw=sessionStorage.getItem(storageKey);if(!raw)return null;session=normalize(JSON.parse(raw));const s=await current();await request('/auth/v1/user','GET',undefined,s.access_token);return s;}catch{storeSession(null);return null;}}
+export async function logout(){try{if(session){const s=await current();await request('/auth/v1/logout?scope=local','POST',{},s.access_token);}}finally{storeSession(null);}}
+export async function db<T>(path:string,method='GET',body?:unknown){const s=await current();return request<T>('/rest/v1/'+path,method,body,s.access_token);}
+export function rpc<T>(name:string,body:unknown){return db<T>('rpc/'+name,'POST',body);}

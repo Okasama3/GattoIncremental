@@ -3,7 +3,7 @@ import {existsSync} from 'node:fs';
 import {initialGame} from '../../src/types/game';
 import {achievements,skins} from '../../src/config/achievements';
 import {catLayers} from '../../src/config/cats';
-import {achievementMultiplier,evaluateAchievements,equipSkin,isSkinUnlocked,basePps} from '../../src/core/achievements/achievements';
+import {achievementMultiplier,evaluateAchievements,evaluateTransition,equipSkin,isSkinUnlocked,basePps} from '../../src/core/achievements/achievements';
 import {advance} from '../../src/core/engine/clock';
 import {pet} from '../../src/core/economy/petting';
 import {pps} from '../../src/core/economy/purrs';
@@ -23,3 +23,6 @@ it('100-hour simulation unlocks playtime skin',()=>{const g=simulate(initialGame
 it('PPS achievements can cascade to fixed point',()=>{const g=evaluateAchievements({...initialGame(),pettingLevel:999});expect(g.achievementIds).toContain('purr-power-plant');expect(evaluateAchievements(g)).toBe(g);});
 it('duplicate and unknown rewards normalized, locked skin removed',()=>{const g=decodeSave(JSON.stringify({version:5,savedAt:0,catId:'cozy-standard',game:{...initialGame(),achievementIds:['first-contact','first-contact','unknown'],skinId:'winston'}})).game;expect(g.achievementIds).toEqual(['first-contact']);expect(g.skinId).toBe('original');});
 it('skin reward uses actual unlock not first purchase',()=>{const g=evaluateAchievements({...initialGame(),pettingLevel:10,toyLevels:{...initialGame().toyLevels,'yarn-ball':10,'feather-wand':10,'catnip-mouse':10}});expect(isSkinUnlocked(g,'mochi')).toBe(true);});
+
+it('event-specific evaluator matches full evaluation on mixed transitions',()=>{let g=evaluateAchievements(initialGame());for(let i=0;i<200;i++){const event=i%3===0?'pet':i%3===1?'tick':'upgrade';const next=event==='pet'?{...g,manualPets:g.manualPets+1000,lifetimePurrs:String(Number(g.lifetimePurrs)+1000)}:event==='tick'?{...g,elapsedMs:g.elapsedMs+3600000,lifetimePurrs:String(Number(g.lifetimePurrs)+100000)}:{...g,pettingLevel:g.pettingLevel+10};const fast=evaluateTransition(g,next,event);const full=evaluateAchievements({...next});expect(fast).toEqual(full);g=fast;}});
+it('non-production reward can cross PPS threshold without upgrade',()=>{const g=evaluateAchievements({...initialGame(),pettingLevel:98,manualPets:0});expect(g.achievementIds).not.toContain('industrial-meowvolution');const next=pet(g,0,null).game;expect(next.achievementIds).toContain('industrial-meowvolution');});

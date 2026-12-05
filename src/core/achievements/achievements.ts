@@ -1,0 +1,11 @@
+import type {GameState} from '../../types/game';
+import {achievements,bonusPerAchievement,skinIds,type Achievement,type SkinId} from '../../config/achievements';
+import {upgrades,toyIds} from '../../config/upgrades';
+import {Decimal} from '../economy/numbers';
+export function basePps(game:GameState){return upgrades.reduce((sum,u)=>sum.add(new Decimal(u.id==='petting'?game.pettingLevel:game.toyLevels[u.id]).mul(u.pps)),new Decimal(0));}
+export function achievementMultiplier(game:GameState){return 1+game.achievementIds.length*bonusPerAchievement;}
+export function achievementProgress(game:GameState,a:Achievement):Decimal{const levels=toyIds.map(id=>game.toyLevels[id]);switch(a.metric){case 'petting':return new Decimal(game.manualPets);case 'lifetime':return new Decimal(game.lifetimePurrs);case 'production':return basePps(game).mul(achievementMultiplier(game));case 'toys':return new Decimal(toyIds.filter((_,i)=>(i===0?game.pettingLevel:levels[i-1])>=10).length);case 'max-upgrade':return new Decimal(Math.max(game.pettingLevel,...levels));case 'max-toy':return new Decimal(Math.max(...levels));case 'min-toy':return new Decimal(Math.min(...levels));case 'playtime':return new Decimal(game.elapsedMs);}}
+export function evaluateAchievements(game:GameState):GameState{const unlocked=new Set(game.achievementIds);let next=game;for(let pass=0;pass<achievements.length;pass++){const earned=achievements.filter(a=>!unlocked.has(a.id)&&achievementProgress(next,a).gte(a.target));if(!earned.length)break;for(const a of earned)unlocked.add(a.id);next={...next,achievementIds:achievements.filter(a=>unlocked.has(a.id)).map(a=>a.id)};}return next;}
+export function isSkinUnlocked(game:GameState,id:SkinId){return id==='original'||achievements.some(a=>a.skin===id&&game.achievementIds.includes(a.id));}
+export function equipSkin(game:GameState,id:SkinId):GameState{return skinIds.includes(id)&&isSkinUnlocked(game,id)&&game.skinId!==id?{...game,skinId:id}:game;}
+export function normalizeRewards(game:GameState):GameState{const ids=Array.isArray(game.achievementIds)?game.achievementIds:[];const clean=evaluateAchievements({...game,achievementIds:achievements.filter(a=>ids.includes(a.id)).map(a=>a.id),skinId:'original'});return skinIds.includes(game.skinId)&&isSkinUnlocked(clean,game.skinId)?{...clean,skinId:game.skinId}:clean;}

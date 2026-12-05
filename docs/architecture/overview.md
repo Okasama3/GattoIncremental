@@ -1,0 +1,2 @@
+# Architecture
+UI uses Zustand state; pure engine functions handle calculations; configuration holds intervals; persistence stores versioned snapshots in IndexedDB. Offline elapsed time is tracked but no rewards are awarded. Future migrations must explicitly handle old versions. Production deployment is manually triggered after acceptance.

@@ -1,0 +1,3 @@
+import type {GameState} from '../../types/game';
+export function advance(state:GameState, deltaMs:number):GameState {return {...state,elapsedMs:state.elapsedMs+(Number.isFinite(deltaMs)?Math.max(0,deltaMs):0)};}
+export function startClock(tick:(delta:number)=>void, interval:number){let last=performance.now();const id=setInterval(()=>{const now=performance.now();tick(now-last);last=now;},interval);return ()=>clearInterval(id);}

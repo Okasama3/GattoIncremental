@@ -11,7 +11,7 @@ const metrics:readonly Metric[]=['petting','lifetime','toys','max-upgrade','max-
 const pendingCache=new WeakMap<string[],ReadonlyMap<Metric,readonly Achievement[]>>();
 const evaluated=new WeakSet<GameState>();
 function pendingFor(ids:string[]){
- let cached=pendingCache.get(ids);if(cached)return cached;
+ const cached=pendingCache.get(ids);if(cached)return cached;
  const unlocked=new Set(ids);const result=new Map<Metric,Achievement[]>();
  for(const metric of metrics)result.set(metric,achievements.filter(a=>a.metric===metric&&!unlocked.has(a.id)).sort((a,b)=>a.target-b.target));
  pendingCache.set(ids,result);return result;

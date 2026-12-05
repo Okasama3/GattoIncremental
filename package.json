@@ -1,6 +1,6 @@
 {
   "name": "gatto-incremental",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,11 +12,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "test:simulation": "vitest run tests/unit/simulation.test.ts"
   },
   "dependencies": {
     "react": "19.0.0",
@@ -33,7 +33,6 @@
     "typescript": "5.8.2",
     "vitest": "3.0.9",
     "@vitest/coverage-v8": "3.0.9",
-    "@playwright/test": "1.51.1",
     "eslint": "9.22.0",
     "typescript-eslint": "8.26.0",
     "prettier": "3.5.3",

@@ -1,3 +1,3 @@
 # Gatto Incremental
 
-Node 22.12+ and npm. Run `npm install` (initial lockfile bootstrap), then `npm run dev`. Once the lockfile is committed, use `npm ci`. Run `npm run check` and `npx playwright install chromium` followed by `npm run test:e2e`. Production requires PO acceptance. See docs/requirements/GI-001.md.
+Public development: https://okasama3.github.io/GattoIncremental/ . Source is on develop; approved builds publish to main root after CI. Node 22, npm ci, npm run check. Simulation tests: npm run test:simulation. No local setup required from PO. No browser automation; visual checks are manual.

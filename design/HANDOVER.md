@@ -1,2 +1,5 @@
 # Master DEV handover — GI-UX-001 v0.1
 Approved layout baseline, 2026-12-05. Read design/specifications/GI-UX-001.md and design/APPROVAL_REGISTER.md. Nine independent SVGs are available in public/assets/wireframe/. Composite reference: design/wireframes/core-interface.svg. Preserve layout, native DOM text and existing gameplay/save functionality; use responsive CSS and aspect ratio preservation. Prepare implementation proposal and obtain PO implementation approval before changing game code. No Playwright; use simulation tests and manual visual acceptance. Final art, mobile reflow and interaction states remain pending design. This file is a durable notification for Project Governance Setup.
+
+# Master DEV handover — GI-UX-002-A v0.1
+Approved 2026-12-05. Read design/specifications/GI-UX-002-A.md. 39 exact approved SVGs in public/assets/cats/{cozy-standard,sleepy-purrer,curious-gremlin}/. Compose registered 64×48 layers; support idle, blink, tail movement, petting and personality-specific purring; touch/mouse and reduced motion. Prepare technical proposal for separate PO approval. No game code changed by designer. No rarity or unlock mechanics approved.

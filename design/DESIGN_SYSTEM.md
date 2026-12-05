@@ -1,0 +1,10 @@
+# Gatto Incremental — Design system v1.0
+Approved governance: GI-UX-000, 2026-12-05. Visual direction remains TBD.
+## Workflow
+Product Owner submits requirement; Designer creates numbered GI-UX specification, composite preview and individual draft SVGs; PO explicitly approves version; Designer records approval and promotes assets; Master DEV in Project Governance Setup reads this register and exact approved specification/assets, proposes technical implementation; PO separately approves implementation. No visual deviations without PO approval. No draft may replace an approved asset. No automatic implementation from design approval.
+## Asset contract
+Native SVG paths/shapes, transparent canvas, explicit viewBox, no embedded raster, external dependencies or scripts. Keep text and live values in application DOM. Preserve aspect ratio for characters/icons; use CSS layout or nine-slice frames to stretch panels without distorted corners. Specify anchors, dimensions, scaling, interaction states (default/hover/pressed/selected/disabled/locked as applicable), accessibility labels, keyboard focus and responsive behavior. Use lowercase kebab-case filenames. Drafts remain under design/wireframes or design/specifications; approved runtime assets belong under public/assets. Existing cats, backgrounds and icons paths are retained; cats is the character category. Additional categories: buttons, frames, decorations, effects. Every handover includes version, exact paths, component mapping, acceptance criteria and approval record.
+## Branch policy
+develop is source of truth; main is generated public deployment. Do not write design records directly to main. Read design/APPROVAL_REGISTER.md on develop before implementing UI changes. Design records are public; do not include private data.
+## Validation
+Check SVG XML, transparency, viewBox, absence of raster/script, aspect ratio and independent composition. Developer uses simulation tests for game logic; no Playwright. Visual review remains a separate manual acceptance step.

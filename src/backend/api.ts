@@ -1,7 +1,8 @@
 const base='https://xnaltxfwvdworuimolii.supabase.co';
 const key='sb_publishable_fUNsakveHKyPg6YrxoBD7g_Ug8Lkd1H';
 export const turnstileKey='0x4AAAAAAGhRAsnQ7wilx8pd';
-export function identity(username:string){const name=username.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(name))throw new Error('Use 3–24 letters, numbers or underscores.');return name+'@players.gatto.invalid';}
+export function identity(username:string){const name=username.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(name))throw new Error('Use 3–24 letters, numbers or underscores.');return name+'@example.com';}
+export function authMessage(error:unknown){const message=error instanceof Error?error.message:'';if(/captcha/i.test(message))return 'CAPTCHA verification failed. Complete a fresh challenge and try again.';if(/already registered|already exists|duplicate/i.test(message))return 'Username already taken.';if(/invalid login credentials/i.test(message))return 'Incorrect username or password.';if(/email.*confirm|did not return a session/i.test(message))return 'Account activation is unavailable. Contact the administrator.';if(/email|identity|database error saving/i.test(message))return 'Account registration could not be completed. Contact the administrator.';if(/rate limit|too many|over_request_rate_limit/i.test(message))return 'Too many attempts. Try again later.';if(/3–24|12–128|Passwords must match|Complete the CAPTCHA|Account unavailable/.test(message))return message;return 'Authentication failed. Try again later.';}
 export interface AuthSession {access_token:string;refresh_token:string;expires_at?:number;expires_in?:number;user:{id:string;email:string}}
 let session:AuthSession|null=null;let refreshing:Promise<AuthSession>|null=null;
 const storageKey='gatto.auth.v1';

@@ -12,3 +12,6 @@ Approved 2026-12-05. Read design/specifications/GI-UX-002-B1.md. 108 exact appro
 
 # Master DEV handover — GI-UX-005 v0.1
 Approved 2026-12-05. Read design/specifications/GI-UX-005.md. 24 exact SVG assets in public/assets/toys/icons/ and public/assets/toys/props/. Match upgrade IDs to asset filenames; one persistent prop per purchased toy type, not level. Ground anchors, tunnel behind cat, no overlap with petting hit target, responsive placement. Preserve existing economy, saves, audio and cats; no new costs or animations authorized. Prepare separate technical proposal for PO approval. Simulation and manual visual checks; no Playwright.
+
+# Master DEV handover — GI-UX-006
+Prestige Maine Coon cosmetic unlock after all achievements. Concept approved; exact GIF saved in user Library as maine-coon-prestige-approved.gif, GitHub asset transfer and modular SVG production pending. See design/specifications/GI-UX-006.md. Do not implement as final artwork until asset handover and separate PO implementation approval.

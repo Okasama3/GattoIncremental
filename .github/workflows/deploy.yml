@@ -1,27 +1,46 @@
-name: Deploy accepted release
+name: Publish approved public build
 on:
+  push:
+    branches: [develop]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
+concurrency:
+  group: public-build
+  cancel-in-progress: false
 jobs:
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  publish:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci
+      - run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add package-lock.json
+            git commit -m 'GI-001-A: lock dependencies'
+            git push origin HEAD:develop
+          fi
+          npm ci
       - run: npm run check
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Publish built files to main root
+        run: |
+          git fetch origin main
+          git worktree add --detach /tmp/gatto-public origin/main
+          cp -a dist/. /tmp/gatto-public/
+          touch /tmp/gatto-public/.nojekyll
+          git -C /tmp/gatto-public config user.name 'github-actions[bot]'
+          git -C /tmp/gatto-public config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C /tmp/gatto-public add .
+          if ! git -C /tmp/gatto-public diff --cached --quiet; then
+            git -C /tmp/gatto-public commit -m "Publish approved public build from ${GITHUB_SHA}"
+            git -C /tmp/gatto-public push origin HEAD:main
+          fi

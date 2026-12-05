@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.9
+- GI-009: manual portable save/load, fresh sessions on refresh, in-game confirmation dialogs and legacy export.
+
 ## 0.0.8
 - GI-008: twelve sequential toy upgrades, level-ten unlocks, additive PPS and save v3 migration.
 

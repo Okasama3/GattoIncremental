@@ -1,1 +1,1 @@
-export const config = {tickMs:100, autosaveMs:30_000, saveVersion:3} as const;
+export const config = {tickMs:100, saveVersion:4} as const;

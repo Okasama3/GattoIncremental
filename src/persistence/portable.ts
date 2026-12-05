@@ -3,9 +3,10 @@ import {selectCat} from '../core/cats/selection';
 import type {GameState} from '../types/game';
 import {migrate} from './save';
 import {normalizeRewards} from '../core/achievements/achievements';
-export interface PortableSave {version:6;savedAt:number;catId:CatId;game:GameState}
+export const portableSaveVersion=6 as const;
+export interface PortableSave {version:typeof portableSaveVersion;savedAt:number;catId:CatId;game:GameState}
 export const maxSaveBytes=262144;
-export function makeSave(game:GameState,catId:CatId,savedAt=Date.now()):PortableSave{const g=normalizeRewards(game);return {version:5,savedAt,catId,game:{...g,toyLevels:{...g.toyLevels},achievementIds:[...g.achievementIds]}};}
+export function makeSave(game:GameState,catId:CatId,savedAt=Date.now()):PortableSave{const g=normalizeRewards(game);return {version:portableSaveVersion,savedAt,catId,game:{...g,toyLevels:{...g.toyLevels},achievementIds:[...g.achievementIds]}};}
 export function encodeSave(game:GameState,catId:CatId,savedAt=Date.now()){return JSON.stringify(makeSave(game,catId,savedAt),null,2);}
 export function decodeSave(text:string,chooseCat:()=>CatId=()=>selectCat().id):PortableSave{
  if(text.length>maxSaveBytes)throw new Error('Save file is too large.');

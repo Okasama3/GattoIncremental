@@ -25,3 +25,7 @@ it('new game clears progression and cooldown',()=>{useGame.getState().restore(ad
 it('session revision resets cat renderer',()=>{const before=useSession.getState().revision;useSession.getState().replace(cat);expect(useSession.getState().catId).toBe(cat);expect(useSession.getState().revision).toBe(before+1);});
 it('timestamped portable filename',()=>expect(saveFilename(0)).toBe('GattoIncremental_1970-01-01_00-00-00.gatto'));
 it('snapshot does not mutate live upgrade levels',()=>{const g=fresh(),s=makeSave(g,cat,0);g.toyLevels['yarn-ball']=9;expect(s.game.toyLevels['yarn-ball']).toBe(0);});
+
+it('writer and encoder emit version six',()=>{expect(makeSave(fresh(),cat,100).version).toBe(6);expect(JSON.parse(encodeSave(fresh(),cat,100)).version).toBe(6);});
+it.each([1,2,3,4,5,6])('reads save format v%i and emits v6',version=>{const game={...fresh(),elapsedMs:42,purrs:'100',lifetimePurrs:'200',manualPets:20,pettingLevel:3};const saved=decodeSave(JSON.stringify({version,savedAt:100,catId:cat,game}),()=>cat);expect(saved.version).toBe(6);expect(saved.catId).toBe(cat);expect(saved.savedAt).toBe(100);expect(saved.game.elapsedMs).toBe(42);expect(saved.game.purrs).toBe(version===1?'0':'100');expect(saved.game.lifetimePurrs).toBe(version===1?'0':'200');});
+it('future unsupported format is rejected',()=>expect(()=>decodeSave(JSON.stringify({...makeSave(fresh(),cat,100),version:7}))).toThrow('Unsupported save version.'));

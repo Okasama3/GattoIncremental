@@ -4,7 +4,21 @@ import {startClock} from './core/engine/clock';
 import {emit} from './core/events/events';
 import {load,save} from './persistence/save';
 import {config} from './config/game';
+import {Cat} from './components/Cat';
+import {ResourceCounter} from './components/ResourceCounter';
+import {PettingUpgrade} from './features/petting/PettingUpgrade';
 import styles from './styles/App.module.css';
-export default function App(){const [status,setStatus]=useState('Loading');useEffect(()=>{let stopped=false;let stop=()=>{};let timer:ReturnType<typeof setInterval>|undefined;async function init(){try{const restored=await load();if(stopped)return;if(restored)useGame.getState().restore(restored);setStatus('Ready');}catch{if(stopped)return;setStatus('Unavailable');}stop=startClock(delta=>{useGame.getState().tick(delta);emit({type:'tick',deltaMs:delta});},config.tickMs);timer=setInterval(()=>{const at=Date.now();void save(useGame.getState().game,at).then(()=>{if(!stopped){setStatus('Ready');emit({type:'saved',at});}}).catch(()=>{if(!stopped)setStatus('Save failed');});},config.autosaveMs);}void init();return()=>{stopped=true;stop();clearInterval(timer);};},[]);
-return <main className={styles.page}><header><span aria-hidden="true">🐾</span> Gatto Incremental <small>v0.0.2</small></header><section><img className={styles.cat} src={`${import.meta.env.BASE_URL}assets/cats/foundation.svg`} alt="Illustrated cat"/><h1>Gatto Incremental</h1><p>A new adventure begins.</p><dl><dt>Engine</dt><dd>{status==='Loading'?'Loading':'Ready'}</dd><dt>Persistence</dt><dd data-status={status}>{status}</dd><dt>Game content</dt><dd>Pending</dd></dl>{import.meta.env.DEV&&<Debug/>}</section><footer>Development Build · GI-002</footer></main>;}
-function Debug(){const game=useGame(s=>s.game);return <details><summary>Debug</summary><p>Elapsed: {Math.floor(game.elapsedMs/1000)}s · Offline: {Math.floor(game.offlineMs/1000)}s</p></details>;}
+export default function App(){
+ const game=useGame(s=>s.game);const [status,setStatus]=useState('Loading');const [feedback,setFeedback]=useState(0);
+ useEffect(()=>{let stopped=false;let stop=()=>{};let timer:ReturnType<typeof setInterval>|undefined;
+ async function persist(){const at=Date.now();try{await save(useGame.getState().game,at);if(!stopped){setStatus('Ready');emit({type:'saved',at});}}catch{if(!stopped)setStatus('Save failed');}}
+ const onHidden=()=>{if(document.visibilityState==='hidden')void persist();};
+ const onPageHide=()=>{void persist();};
+ async function init(){try{const restored=await load();if(stopped)return;if(restored)useGame.getState().restore(restored);setStatus('Ready');}catch{if(stopped)return;setStatus('Unavailable');}stop=startClock(delta=>{useGame.getState().tick(delta);emit({type:'tick',deltaMs:delta});},config.tickMs);timer=setInterval(()=>void persist(),config.autosaveMs);document.addEventListener('visibilitychange',onHidden);window.addEventListener('pagehide',onPageHide);}
+ void init();return()=>{stopped=true;stop();clearInterval(timer);document.removeEventListener('visibilitychange',onHidden);window.removeEventListener('pagehide',onPageHide);};},[]);
+ const ready=status!=='Loading';
+ function persistAction(){void save(useGame.getState().game).catch(()=>setStatus('Save failed'));}
+ function onPet(){if(ready&&useGame.getState().pet()){setFeedback(n=>n+1);persistAction();}}
+ function onPurchase(){if(ready&&useGame.getState().purchase())persistAction();}
+ return <main className={styles.page}><ResourceCounter game={game}/><div className={styles.columns}><nav className={styles.panel} aria-label="Game navigation"><h2>Navigation</h2><span className={styles.selected}>Petting</span></nav><section className={styles.gameplay}><h1>Petting</h1><Cat onPet={onPet} disabled={!ready} feedback={feedback}/><div className={styles.action}><button disabled={!ready} onClick={onPet}>Pet the cat</button><small>+1 Purr per pet</small></div></section><aside className={styles.panel}><h2>Upgrades</h2><PettingUpgrade game={game} disabled={!ready} onPurchase={onPurchase}/></aside></div><footer>GI-003 · Save: {status}</footer></main>;
+}

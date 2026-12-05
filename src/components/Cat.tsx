@@ -1,0 +1,2 @@
+import styles from '../styles/App.module.css';
+export function Cat({onPet,disabled,feedback}:{onPet:()=>void;disabled:boolean;feedback:number}){return <div className={styles.catArea}><button type="button" className={styles.cat} onClick={onPet} disabled={disabled} aria-label="Pet the cat"><img draggable={false} src={import.meta.env.BASE_URL+'assets/wireframe/cat.svg'} alt="Cat"/></button>{feedback>0&&<span key={feedback} className={styles.feedback} aria-hidden="true">+1 Purr ♥</span>}</div>;}

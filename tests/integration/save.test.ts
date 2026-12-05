@@ -1,6 +1,10 @@
+import {initialGame} from '../../src/types/game';
 import 'fake-indexeddb/auto';
 import {it,expect} from 'vitest';
 import {save,load,valid} from '../../src/persistence/save';
-it('persists and tracks offline time',async()=>{await save({elapsedMs:42,offlineMs:0},100);expect(await load(200)).toEqual({elapsedMs:42,offlineMs:100});});
+it('persists and tracks offline time',async()=>{await save({...initialGame(),elapsedMs:42,offlineMs:0},100);expect(await load(200)).toEqual({...initialGame(),elapsedMs:42,offlineMs:100});});
 it('rejects invalid save versions',()=>expect(valid({version:2})).toBe(false));
-it('recovers previous valid save',async()=>{await save({elapsedMs:10,offlineMs:0},100);await save({elapsedMs:20,offlineMs:0},200);await new Promise<void>((resolve,reject)=>{const req=indexedDB.open('gatto-incremental',1);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('saves','readwrite');tx.objectStore('saves').put({version:99},'current');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};req.onerror=()=>reject(req.error);});expect(await load(300)).toEqual({elapsedMs:10,offlineMs:200});});
+it('recovers previous valid save',async()=>{await save({...initialGame(),elapsedMs:10,offlineMs:0},100);await save({...initialGame(),elapsedMs:20,offlineMs:0},200);await new Promise<void>((resolve,reject)=>{const req=indexedDB.open('gatto-incremental',1);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('saves','readwrite');tx.objectStore('saves').put({version:99},'current');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};req.onerror=()=>reject(req.error);});expect(await load(300)).toEqual({...initialGame(),elapsedMs:10,offlineMs:200});});
+import {migrate} from '../../src/persistence/save';
+it('migrates legacy save',()=>expect(migrate({version:1,savedAt:1,game:{elapsedMs:4,offlineMs:0}})?.game).toEqual({...initialGame(),elapsedMs:4}));
+it('preserves economy',async()=>{const g={...initialGame(),purrs:'100',lifetimePurrs:'200',manualPets:20,pettingLevel:3};await save(g,100);expect(await load(100)).toEqual(g);});

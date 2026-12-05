@@ -1,0 +1,1 @@
+export const economy = {manualPetCooldownMs:150, purrsPerPet:1, basePettingCost:10, pettingCostMultiplier:1.15, ppsPerLevel:1} as const;

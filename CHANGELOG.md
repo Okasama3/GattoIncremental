@@ -1,7 +1,10 @@
 # Changelog
 
+## 0.0.3
+- GI-003: Purrs, manual and passive Petting, 150ms cooldown, save migration and approved GI-UX-001 layout.
+
 ## 0.0.2
-- GI-002: SVG cat interface, deterministic simulation framework, removal of browser automation.
+- GI-002: SVG interface, simulation framework, removal of browser automation.
 
 ## 0.0.1
-- GI-001: project foundation, engine, persistence and quality pipelines.
+- GI-001: project foundation.

@@ -1,0 +1,10 @@
+import {catTiming as t} from '../../config/cats';
+export type CatPose='idle'|'blink'|'petted'|'purring';
+export interface CatAnimation {lastPet:number|null;blinkAt:number;blinkUntil:number;tailAt:number;tailRaised:boolean}
+export function interval(min:number,max:number,random:()=>number){return min+Math.floor(Math.max(0,Math.min(0.999999999,random()))*(max-min+1));}
+export function initialAnimation(now:number,random:()=>number):CatAnimation{return {lastPet:null,blinkAt:now+interval(t.blinkMin,t.blinkMax,random),blinkUntil:0,tailAt:now+interval(t.tailMin,t.tailMax,random),tailRaised:false};}
+export function reactToPet(state:CatAnimation,now:number,accepted:boolean):CatAnimation{return accepted?{...state,lastPet:now,blinkUntil:0}:state;}
+export function poseAt(state:CatAnimation,now:number):CatPose{const elapsed=state.lastPet===null?Infinity:now-state.lastPet;if(elapsed<t.petMs)return 'petted';if(elapsed<t.purrMs)return 'purring';return now<state.blinkUntil?'blink':'idle';}
+export function advanceAnimation(state:CatAnimation,now:number,random:()=>number):CatAnimation{let s=state;const pose=poseAt(s,now);if(now>=s.blinkAt){const duration=interval(t.blinkDurationMin,t.blinkDurationMax,random);s={...s,blinkUntil:pose==='idle'||pose==='blink'?now+duration:0,blinkAt:now+interval(t.blinkMin,t.blinkMax,random)};}if(now>=s.tailAt)s={...s,tailRaised:!s.tailRaised,tailAt:now+interval(t.tailMin,t.tailMax,random)};return s;}
+export function nextAnimationAt(s:CatAnimation,now:number){const deadlines=[s.blinkAt,s.tailAt,s.blinkUntil];if(s.lastPet!==null)deadlines.push(s.lastPet+t.petMs,s.lastPet+t.purrMs);return Math.min(...deadlines.filter(x=>x>now));}
+export function visualState(s:CatAnimation,now:number,reducedMotion=false){const pose=poseAt(s,now);const happy=pose==='petted'||pose==='purring';return {pose,eyes:happy?'eyes-petted':pose==='blink'&&!reducedMotion?'eyes-blink':'eyes-idle',tail:!reducedMotion&&(happy||s.tailRaised)?'tail-raised':'tail-idle',effect:happy,motion:!reducedMotion};}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.5
+- GI-005: random starter cats, modular SVG animation, action-driven expressions and reduced motion.
+
 ## 0.0.4
 - GI-004: subtle purring audio, non-overlapping playback and persistent mute toggle.
 

@@ -1,6 +1,6 @@
 {
   "name": "gatto-incremental",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "test:simulation": "vitest run tests/unit/simulation.test.ts tests/unit/petting.test.ts tests/unit/cats.test.ts"
+    "test:simulation": "vitest run tests/unit/simulation.test.ts tests/unit/petting.test.ts tests/unit/cats.test.ts tests/unit/audio.test.ts"
   },
   "dependencies": {
     "react": "19.0.0",

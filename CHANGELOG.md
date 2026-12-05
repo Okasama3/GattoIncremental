@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.6
+- GI-006: continuous single-source purr sessions, one-second fade, personality audio mapping and synchronized visual reactions. Recording upload pending.
+
 ## 0.0.5
 - GI-005: random starter cats, modular SVG animation, action-driven expressions and reduced motion.
 

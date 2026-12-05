@@ -16,11 +16,11 @@ it('blink opens after duration',()=>{const s=advanceAnimation(start(),3000,zero)
 it('tail switches and reschedules',()=>{const s=advanceAnimation(start(),4000,zero);expect(s.tailRaised).toBe(true);expect(advanceAnimation(s,8000,zero).tailRaised).toBe(false);});
 it('accepted pet triggers happy eyes',()=>{expect(visualState(reactToPet(start(),0,true),1).eyes).toBe('eyes-petted');});
 it('rejected pet changes nothing',()=>{const s=start();expect(reactToPet(s,1,false)).toBe(s);});
-it('repeat pets extend the reaction',()=>{const s=reactToPet(reactToPet(start(),0,true),150,true);expect(poseAt(s,499)).toBe('petted');expect(poseAt(s,500)).toBe('purring');expect(poseAt(s,850)).toBe('idle');});
-it('exact purr expiry',()=>{const s=reactToPet(start(),0,true);expect(poseAt(s,350)).toBe('purring');expect(poseAt(s,699)).toBe('purring');expect(poseAt(s,700)).toBe('idle');});
-it('matches audio envelope',()=>expect(catTiming.purrMs).toBe(Math.round((audioConfig.holdSeconds+audioConfig.releaseSeconds)*1000)));
+it('repeat pets extend the reaction',()=>{const s=reactToPet(reactToPet(start(),0,true),150,true);expect(poseAt(s,499)).toBe('petted');expect(poseAt(s,500)).toBe('purring');expect(poseAt(s,1150)).toBe('idle');});
+it('exact purr expiry',()=>{const s=reactToPet(start(),0,true);expect(poseAt(s,350)).toBe('purring');expect(poseAt(s,999)).toBe('purring');expect(poseAt(s,1000)).toBe('idle');});
+it('matches audio envelope',()=>expect(catTiming.purrMs).toBe(audioConfig.inactivityTimeoutMs));
 it('reduced motion retains happy face and static tail',()=>{const v=visualState(reactToPet(start(),0,true),400,true);expect(v.eyes).toBe('eyes-petted');expect(v.motion).toBe(false);expect(v.tail).toBe('tail-idle');});
 it('idle progression never triggers purring',()=>{expect(poseAt(advanceAnimation(start(),100000,zero),100000)).not.toBe('purring');});
 it('visual state independent of audio preferences',()=>{expect(visualState(reactToPet(start(),0,true),400).effect).toBe(true);});
 it('existing pet cooldown gates reactions',()=>{const a=pet(initialGame(),0,null),b=pet(a.game,149,a.last);const s=reactToPet(start(),0,a.accepted);expect(reactToPet(s,149,b.accepted)).toBe(s);expect(b.game.purrs).toBe('1');});
-it('schedules next transition without polling',()=>{const s=reactToPet(start(),0,true);expect(nextAnimationAt(s,0)).toBe(350);expect(nextAnimationAt(s,350)).toBe(700);});
+it('schedules next transition without polling',()=>{const s=reactToPet(start(),0,true);expect(nextAnimationAt(s,0)).toBe(350);expect(nextAnimationAt(s,350)).toBe(1000);});

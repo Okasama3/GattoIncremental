@@ -1,0 +1,13 @@
+import {it,expect,beforeEach} from 'vitest';
+import {enqueueAchievements,dismissAchievement,achievementNoticeMs} from '../../src/core/achievements/notifications';
+import {useGame} from '../../src/state/game';
+import {initialGame} from '../../src/types/game';
+beforeEach(()=>useGame.getState().reset());
+it('five second notification duration',()=>expect(achievementNoticeMs).toBe(5000));
+it('first accepted pet immediately queues its achievement',()=>{expect(useGame.getState().pet()).toBe(true);expect(useGame.getState().notices).toEqual(['first-contact']);});
+it('queues simultaneous unlocks in order and does not repeat existing ids',()=>{const q=enqueueAchievements(['a'],['a'],['a','b','c']);expect(q).toEqual(['a','b','c']);expect(enqueueAchievements(q,['a','b','c'],['a','b','c'])).toBe(q);});
+it('dismisses only the current notice, ignores stale timer',()=>{const q=['a','b'];expect(dismissAchievement(q,'b')).toBe(q);const next=dismissAchievement(q,'a');expect(next).toEqual(['b']);expect(dismissAchievement(next,'a')).toBe(next);});
+it('restoring legacy progress does not queue old achievements',()=>{useGame.getState().pet();useGame.getState().restore({...initialGame(),manualPets:1000,lifetimePurrs:'100000'});expect(useGame.getState().notices).toEqual([]);expect(useGame.getState().game.achievementIds).toContain('certified-cat-person');useGame.getState().tick(100);expect(useGame.getState().notices).toEqual([]);});
+it('new game clears pending notices and permits earning them again',()=>{useGame.getState().pet();useGame.getState().reset();expect(useGame.getState().notices).toEqual([]);useGame.getState().pet();expect(useGame.getState().notices).toEqual(['first-contact']);});
+it('passive tick queues playtime milestone',()=>{useGame.getState().restore({...initialGame(),elapsedMs:299900});useGame.getState().tick(100);expect(useGame.getState().notices).toEqual(['five-more-minutes']);});
+it('purchase queues production milestone',()=>{useGame.getState().restore({...initialGame(),purrs:'10',lifetimePurrs:'10'});expect(useGame.getState().purchase()).toBe(true);expect(useGame.getState().notices).toEqual(['self-petting']);});

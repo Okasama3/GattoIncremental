@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.8
+- GI-008: twelve sequential toy upgrades, level-ten unlocks, additive PPS and save v3 migration.
+
 ## 0.0.7
 - GI-007: Midnight Cozy responsive interface, approved UI assets, accessible controls and live cat name.
 

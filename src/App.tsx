@@ -11,7 +11,8 @@ import {load,save} from './persistence/save';
 import {config} from './config/game';
 import {Cat} from './components/Cat';
 import {ResourceCounter} from './components/ResourceCounter';
-import {PettingUpgrade} from './features/petting/PettingUpgrade';
+import {UpgradeList} from './components/UpgradeList';
+import type {UpgradeId} from './config/upgrades';
 import styles from './styles/App.module.css';
 export default function App(){
  const game=useGame(s=>s.game);const [status,setStatus]=useState('Loading');const [feedback,setFeedback]=useState(0);
@@ -24,6 +25,6 @@ export default function App(){
  const ready=status!=='Loading';
  function persistAction(){void save(useGame.getState().game).catch(()=>setStatus('Save failed'));}
  function onPet(){if(ready&&useGame.getState().pet()){setFeedback(n=>n+1);persistAction();purrAudio.setMuted(usePreferences.getState().muted);purrAudio.pet();}}
- function onPurchase(){if(ready&&useGame.getState().purchase())persistAction();}
- return <main className={styles.page}><ResourceCounter game={game}/><div className={styles.columns}><nav className={styles.panel} aria-label="Game navigation"><h2 className={styles.navHeading}>Activity</h2><span className={styles.selected} aria-current="page"><UiIcon name="paw-icon"/>Petting</span></nav><section className={styles.gameplay}><h1>Petting</h1><Cat onPet={onPet} disabled={!ready} feedback={feedback}/><div className={styles.action}><button disabled={!ready} onClick={onPet}><UiIcon name="heart-icon"/>Pet the cat</button><small>+{economy.purrsPerPet} Purr per pet</small></div></section><aside className={styles.panel}><h2>Upgrades</h2><PettingUpgrade game={game} disabled={!ready} onPurchase={onPurchase}/></aside></div><footer className={styles.footer}><span>v0.0.7</span><UiIcon name="separator" className={styles.footerSeparator}/><span role="status" data-status={status}>Save: {status}</span></footer></main>;
+ function onPurchase(id:UpgradeId){if(ready&&useGame.getState().purchase(id))persistAction();}
+ return <main className={styles.page}><ResourceCounter game={game}/><div className={styles.columns}><nav className={styles.panel} aria-label="Game navigation"><h2 className={styles.navHeading}>Activity</h2><span className={styles.selected} aria-current="page"><UiIcon name="paw-icon"/>Petting</span></nav><section className={styles.gameplay}><h1>Petting</h1><Cat onPet={onPet} disabled={!ready} feedback={feedback}/><div className={styles.action}><button disabled={!ready} onClick={onPet}><UiIcon name="heart-icon"/>Pet the cat</button><small>+{economy.purrsPerPet} Purr per pet</small></div></section><aside className={styles.panel}><h2>Upgrades</h2><UpgradeList game={game} disabled={!ready} onPurchase={onPurchase}/></aside></div><footer className={styles.footer}><span>v0.0.8</span><UiIcon name="separator" className={styles.footerSeparator}/><span role="status" data-status={status}>Save: {status}</span></footer></main>;
 }

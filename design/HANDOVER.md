@@ -6,3 +6,6 @@ Approved 2026-12-05. Read design/specifications/GI-UX-002-A.md. 39 exact approve
 
 # Master DEV handover — GI-UX-003 v0.1
 Approved 2026-12-05. Read design/specifications/GI-UX-003.md. Eight transparent SVGs in public/assets/ui/midnight-cozy/. Replace heavy panel styling with open charcoal layout, amber pill actions, compact upgrades, cat halo and responsive mobile stacking. Preserve approved cat assets, game logic, audio and persistence. Prepare technical proposal for separate PO approval; simulation tests and manual visual checks, no Playwright.
+
+# Master DEV handover — GI-UX-002-B.1 v0.1
+Approved 2026-12-05. Read design/specifications/GI-UX-002-B1.md. 108 exact approved SVGs in public/assets/cats/{marmalade,pumpkin,cheddar,winston,mochi,biscuit}/. 72 modular assets, 18 static references, 18 animated references. Every cat has independently moving idle tail, blink and breathing; petting and purring reactions, reduced motion and responsive touch/mouse support. Preserve Cheddar's expression and original black-cat standard. Prepare technical proposal for separate PO approval. No gameplay, unlock or economy changes authorized by designer. No Playwright.

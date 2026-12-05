@@ -7,7 +7,7 @@
 | GI-UX-003 | Midnight Cozy UI redesign | 0.1 | Approved — assets published | 2026-12-05: PO approved v0.1 and publication/handover. |
 | GI-UX-002-B.1 | Six expanded cats and personality animations | 0.1 | Approved — assets published | 2026-12-05: PO approved all six modular cats and animations for publication and handover. |
 | GI-UX-005 | Toy upgrade icons and persistent gameplay props | 0.1 | Approved — assets published | 2026-12-05: PO approved all 24 assets for publication and handover. |
-| GI-UX-006 | Prestige Maine Coon | 0.1 | Concept approved — production assets pending | PO approved rendered GIF; unlock after all achievements. |
+| GI-UX-006 | Prestige Maine Coon | 0.4 | Production approved — asset transfer pending | PO approved high-detail v0.4 SVG package and publication; previous drafts superseded. |
 ## Handover
 Master DEV (Project Governance Setup): read DESIGN_SYSTEM.md and the relevant specification on develop. Only Approved entries are eligible for implementation proposal; obtain separate implementation approval. GI-UX-001 v0.1 is approved for layout; prepare technical implementation proposal. Final art remains unapproved.
 

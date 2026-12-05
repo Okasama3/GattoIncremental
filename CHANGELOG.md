@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.7
+- GI-007: Midnight Cozy responsive interface, approved UI assets, accessible controls and live cat name.
+
 ## 0.0.6
 - GI-006: continuous single-source purr sessions, one-second fade, personality audio mapping and synchronized visual reactions. All three recordings integrated.
 

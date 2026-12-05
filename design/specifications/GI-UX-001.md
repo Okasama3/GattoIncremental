@@ -1,5 +1,5 @@
 # GI-UX-001 — Core game interface architecture
-Version 0.1 | Draft — positive PO feedback, not final approval.
+Version 0.1 | Approved layout baseline — 2026-12-05.
 Reference: ../wireframes/core-interface.svg (340×234 logical units).
 | Component | Position x,y | Size | Scaling |
 | --- | --- | --- | --- |
@@ -10,4 +10,4 @@ Reference: ../wireframes/core-interface.svg (340×234 logical units).
 | Action button | 109,179 | 114×28 | horizontal fluid, preserve corners |
 | Upgrades | 247,49 | 81×173 | vertical fluid |
 | Upgrade card | 254,80/123/166 | 67×35 | reusable, horizontal fluid |
-All pieces are in ../wireframes/core-interface/ as individual transparent SVG drafts. Composite is reference only; labels are preview text, not production artwork. Colors and cat illustration are placeholders. Mobile reflow, final art, interactions and responsive breakpoints require later design approval. No production implementation authorized.
+All pieces are in ../wireframes/core-interface/ as individual transparent SVG reference assets. Composite is reference only; labels are preview text, not production artwork. Colors and cat illustration are placeholders. Mobile reflow, final art, interactions and responsive breakpoints require later design approval. Design approval granted; separate game implementation approval remains required under GI-UX-000. Approved layout SVGs are mirrored in public/assets/wireframe/; placeholder artwork is not final.

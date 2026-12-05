@@ -1,9 +1,13 @@
-import {it,expect} from 'vitest';import {identity,authMessage} from '../../src/backend/api';
-it('normalizes username',()=>expect(identity(' Cat_Lover ')).toBe('cat_lover@example.com'));
-it.each(['a','a@b','a b','a/b','a'.repeat(25)])('rejects invalid username %s',v=>expect(()=>identity(v)).toThrow());
-
-it('hides synthetic identity in provider errors',()=>expect(authMessage(new Error('Email address "victor@example.com" is invalid'))).not.toContain('@'));
-it('username collision is explained',()=>expect(authMessage(new Error('User already registered'))).toBe('Username already taken.'));
-it('login failure uses username terminology',()=>expect(authMessage(new Error('Invalid login credentials'))).toBe('Incorrect username or password.'));
-it('CAPTCHA failure requests fresh challenge',()=>expect(authMessage(new Error('captcha protection: request disallowed (invalid-input-response)'))).toContain('fresh challenge'));
-it('activation errors do not ask for email',()=>expect(authMessage(new Error('Email not confirmed'))).not.toContain('email'));
+import {it,expect,vi,afterEach} from 'vitest';import {normalizeUsername,normalizeEmail,authMessage,authenticate,storeSession} from '../../src/backend/api';
+afterEach(()=>{vi.unstubAllGlobals();storeSession(null);});
+it('normalizes username independently of email',()=>expect(normalizeUsername(' Cat_Lover ')).toBe('cat_lover'));
+it.each(['a','a@b','a b','a/b','a'.repeat(25),'GattoMaster'])('rejects invalid or reserved username %s',v=>expect(()=>normalizeUsername(v)).toThrow());
+it('normalizes real email',()=>expect(normalizeEmail(' Player@Example.NET ')).toBe('player@example.net'));
+it.each(['abc','a@b','a b@example.net'])('rejects invalid email %s',v=>expect(()=>normalizeEmail(v)).toThrow());
+it('login failure uses email terminology',()=>expect(authMessage(new Error('Invalid login credentials'))).toBe('Incorrect email or password.'));
+it('CAPTCHA error requests fresh challenge',()=>expect(authMessage(new Error('captcha protection: request disallowed'))).toContain('fresh challenge'));
+it('provider errors do not disclose submitted address',()=>expect(authMessage(new Error('Email address "test@example.net" is invalid'))).not.toContain('@'));
+const result={access_token:'access',refresh_token:'refresh',user:{id:'id',email:'player@example.net'}};
+it('signup sends email, username metadata and CAPTCHA',async()=>{const fetcher=vi.fn().mockResolvedValue(new Response(JSON.stringify(result)));vi.stubGlobal('fetch',fetcher);await authenticate('Player@example.net','a-long-password','captcha',true,'Cat_Lover');const [url,opts]=fetcher.mock.calls[0];expect(url).toContain('/signup');expect(JSON.parse(opts.body)).toEqual({email:'player@example.net',password:'a-long-password',gotrue_meta_security:{captcha_token:'captcha'},data:{username:'cat_lover'}});});
+it('login sends email without username metadata',async()=>{const fetcher=vi.fn().mockResolvedValue(new Response(JSON.stringify(result)));vi.stubGlobal('fetch',fetcher);await authenticate('player@example.net','password','captcha',false);expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual({email:'player@example.net',password:'password',gotrue_meta_security:{captcha_token:'captcha'}});});
+it('signup awaiting confirmation does not fabricate session',async()=>{vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({id:'id'}))));expect(await authenticate('player@example.net','a-long-password','captcha',true,'player')).toBeNull();});

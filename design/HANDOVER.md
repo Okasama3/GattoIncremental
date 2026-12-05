@@ -3,3 +3,6 @@ Approved layout baseline, 2026-12-05. Read design/specifications/GI-UX-001.md an
 
 # Master DEV handover — GI-UX-002-A v0.1
 Approved 2026-12-05. Read design/specifications/GI-UX-002-A.md. 39 exact approved SVGs in public/assets/cats/{cozy-standard,sleepy-purrer,curious-gremlin}/. Compose registered 64×48 layers; support idle, blink, tail movement, petting and personality-specific purring; touch/mouse and reduced motion. Prepare technical proposal for separate PO approval. No game code changed by designer. No rarity or unlock mechanics approved.
+
+# Master DEV handover — GI-UX-003 v0.1
+Approved 2026-12-05. Read design/specifications/GI-UX-003.md. Eight transparent SVGs in public/assets/ui/midnight-cozy/. Replace heavy panel styling with open charcoal layout, amber pill actions, compact upgrades, cat halo and responsive mobile stacking. Preserve approved cat assets, game logic, audio and persistence. Prepare technical proposal for separate PO approval; simulation tests and manual visual checks, no Playwright.

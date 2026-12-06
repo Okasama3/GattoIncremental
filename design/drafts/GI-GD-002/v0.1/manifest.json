@@ -1,0 +1,57 @@
+{
+  "ticket": "GI-GD-002",
+  "version": "0.1",
+  "status": "draft",
+  "canvas": [
+    32,
+    32
+  ],
+  "icons": [
+    {
+      "id": "playtime",
+      "states": {
+        "locked": "playtime/locked.svg",
+        "unlocked": "playtime/unlocked.svg",
+        "active": "playtime/active.svg"
+      }
+    },
+    {
+      "id": "hunting-instinct",
+      "states": {
+        "locked": "hunting-instinct/locked.svg",
+        "unlocked": "hunting-instinct/unlocked.svg",
+        "active": "hunting-instinct/active.svg"
+      }
+    },
+    {
+      "id": "zoomies",
+      "states": {
+        "locked": "zoomies/locked.svg",
+        "unlocked": "zoomies/unlocked.svg",
+        "active": "zoomies/active.svg"
+      }
+    },
+    {
+      "id": "chaos",
+      "states": {
+        "locked": "chaos/locked.svg",
+        "unlocked": "chaos/unlocked.svg",
+        "active": "chaos/active.svg"
+      }
+    },
+    {
+      "id": "favourite-companions",
+      "states": {
+        "locked": "favourite-companions/locked.svg",
+        "unlocked": "favourite-companions/unlocked.svg",
+        "active": "favourite-companions/active.svg"
+      }
+    }
+  ],
+  "effect": {
+    "file": "effects/activation.svg",
+    "durationMs": 840,
+    "reducedMotion": "effects/activation-static.svg"
+  },
+  "notes": "State driven by game; no synergy mechanics defined. Active corner marks distinguish state without colour."
+}

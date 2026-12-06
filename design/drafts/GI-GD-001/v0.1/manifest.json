@@ -1,0 +1,145 @@
+{
+  "ticket": "GI-GD-001",
+  "version": "0.1",
+  "status": "draft",
+  "sourceCommit": "cc3d0b746360ec3f701ccdb0f7d222d29241e0b1",
+  "variants": [
+    {
+      "path": "legendary/icons/cardboard-roll.svg",
+      "source": "public/assets/toys/icons/cardboard-roll.svg"
+    },
+    {
+      "path": "legendary/props/cardboard-roll.svg",
+      "source": "public/assets/toys/props/cardboard-roll.svg"
+    },
+    {
+      "path": "legendary/icons/cat-tunnel.svg",
+      "source": "public/assets/toys/icons/cat-tunnel.svg"
+    },
+    {
+      "path": "legendary/props/cat-tunnel.svg",
+      "source": "public/assets/toys/props/cat-tunnel.svg"
+    },
+    {
+      "path": "legendary/icons/catnip-mouse.svg",
+      "source": "public/assets/toys/icons/catnip-mouse.svg"
+    },
+    {
+      "path": "legendary/props/catnip-mouse.svg",
+      "source": "public/assets/toys/props/catnip-mouse.svg"
+    },
+    {
+      "path": "legendary/icons/crinkle-ball.svg",
+      "source": "public/assets/toys/icons/crinkle-ball.svg"
+    },
+    {
+      "path": "legendary/props/crinkle-ball.svg",
+      "source": "public/assets/toys/props/crinkle-ball.svg"
+    },
+    {
+      "path": "legendary/icons/feather-wand.svg",
+      "source": "public/assets/toys/icons/feather-wand.svg"
+    },
+    {
+      "path": "legendary/props/feather-wand.svg",
+      "source": "public/assets/toys/props/feather-wand.svg"
+    },
+    {
+      "path": "legendary/icons/fluffy-pom-pom.svg",
+      "source": "public/assets/toys/icons/fluffy-pom-pom.svg"
+    },
+    {
+      "path": "legendary/props/fluffy-pom-pom.svg",
+      "source": "public/assets/toys/props/fluffy-pom-pom.svg"
+    },
+    {
+      "path": "legendary/icons/jingle-ball.svg",
+      "source": "public/assets/toys/icons/jingle-ball.svg"
+    },
+    {
+      "path": "legendary/props/jingle-ball.svg",
+      "source": "public/assets/toys/props/jingle-ball.svg"
+    },
+    {
+      "path": "legendary/icons/laser-pointer.svg",
+      "source": "public/assets/toys/icons/laser-pointer.svg"
+    },
+    {
+      "path": "legendary/props/laser-pointer.svg",
+      "source": "public/assets/toys/props/laser-pointer.svg"
+    },
+    {
+      "path": "legendary/icons/stuffed-fish.svg",
+      "source": "public/assets/toys/icons/stuffed-fish.svg"
+    },
+    {
+      "path": "legendary/props/stuffed-fish.svg",
+      "source": "public/assets/toys/props/stuffed-fish.svg"
+    },
+    {
+      "path": "legendary/icons/toy-butterfly.svg",
+      "source": "public/assets/toys/icons/toy-butterfly.svg"
+    },
+    {
+      "path": "legendary/props/toy-butterfly.svg",
+      "source": "public/assets/toys/props/toy-butterfly.svg"
+    },
+    {
+      "path": "legendary/icons/wind-up-mouse.svg",
+      "source": "public/assets/toys/icons/wind-up-mouse.svg"
+    },
+    {
+      "path": "legendary/props/wind-up-mouse.svg",
+      "source": "public/assets/toys/props/wind-up-mouse.svg"
+    },
+    {
+      "path": "legendary/icons/yarn-ball.svg",
+      "source": "public/assets/toys/icons/yarn-ball.svg"
+    },
+    {
+      "path": "legendary/props/yarn-ball.svg",
+      "source": "public/assets/toys/props/yarn-ball.svg"
+    }
+  ],
+  "badges": [
+    {
+      "level": 10,
+      "path": "badges/level-10.svg"
+    },
+    {
+      "level": 25,
+      "path": "badges/level-25.svg"
+    },
+    {
+      "level": 50,
+      "path": "badges/level-50.svg"
+    },
+    {
+      "level": 75,
+      "path": "badges/level-75.svg"
+    },
+    {
+      "level": 100,
+      "path": "badges/level-100.svg"
+    }
+  ],
+  "progress": {
+    "track": "ui/progress-track.svg",
+    "fill": "ui/progress-fill.svg",
+    "masteredFill": "ui/progress-fill-mastered.svg",
+    "clipBy": "level/100",
+    "milestones": [
+      10,
+      25,
+      50,
+      75,
+      100
+    ]
+  },
+  "effect": {
+    "path": "effects/completion-animated.svg",
+    "durationMs": 1000,
+    "reducedMotion": "effects/completion-static.svg"
+  },
+  "notes": "24 variants interpreted as 12 icons and 12 props. Original geometry and canvas retained. Gold recolor with selective plum accents; no new silhouette or material geometry. DOM text and CSS progress recommended; no gameplay changes."
+}

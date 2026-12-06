@@ -1,0 +1,84 @@
+{
+  "ticket": "GI-GD-003",
+  "version": "0.1",
+  "status": "draft",
+  "canvas": [
+    320,
+    180
+  ],
+  "layers": [
+    "walls",
+    "floor",
+    "windows",
+    "decor",
+    "rug"
+  ],
+  "rooms": [
+    {
+      "id": "starter",
+      "preview": "starter/preview.svg",
+      "layers": [
+        "starter/walls.svg",
+        "starter/floor.svg",
+        "starter/windows.svg",
+        "starter/decor.svg",
+        "starter/rug.svg"
+      ]
+    },
+    {
+      "id": "cozy-bedroom",
+      "preview": "cozy-bedroom/preview.svg",
+      "layers": [
+        "cozy-bedroom/walls.svg",
+        "cozy-bedroom/floor.svg",
+        "cozy-bedroom/windows.svg",
+        "cozy-bedroom/decor.svg",
+        "cozy-bedroom/rug.svg"
+      ]
+    },
+    {
+      "id": "sunlit-living-room",
+      "preview": "sunlit-living-room/preview.svg",
+      "layers": [
+        "sunlit-living-room/walls.svg",
+        "sunlit-living-room/floor.svg",
+        "sunlit-living-room/windows.svg",
+        "sunlit-living-room/decor.svg",
+        "sunlit-living-room/rug.svg"
+      ]
+    },
+    {
+      "id": "luxury-cat-lounge",
+      "preview": "luxury-cat-lounge/preview.svg",
+      "layers": [
+        "luxury-cat-lounge/walls.svg",
+        "luxury-cat-lounge/floor.svg",
+        "luxury-cat-lounge/windows.svg",
+        "luxury-cat-lounge/decor.svg",
+        "luxury-cat-lounge/rug.svg"
+      ]
+    },
+    {
+      "id": "royal-sanctuary",
+      "preview": "royal-sanctuary/preview.svg",
+      "layers": [
+        "royal-sanctuary/walls.svg",
+        "royal-sanctuary/floor.svg",
+        "royal-sanctuary/windows.svg",
+        "royal-sanctuary/decor.svg",
+        "royal-sanctuary/rug.svg"
+      ]
+    }
+  ],
+  "anchor": {
+    "x": 160,
+    "y": 156
+  },
+  "placement": {
+    "xMin": 82,
+    "xMax": 238,
+    "yMin": 128,
+    "yMax": 172
+  },
+  "notes": "Front-facing room backdrop, preserve aspect ratio, foreground furniture and cat rendered separately. Proposed anchors pending runtime validation. No gameplay changes."
+}
